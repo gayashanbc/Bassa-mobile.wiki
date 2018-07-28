@@ -29,20 +29,20 @@ const APIConstants = {`
 - `./app/components/` - Components that does't get connected with the Redux store (i.e. ActivityLoader component).
 - `./app/constants/` - Reusable constants related to the project (i.e. API constants).
 - `./app/containers/` - Containers/Components that gets connected with the Redux store (i.e. QuotaUsage component).
-- `./app/CustomDrawer.js` - Drawer component used in the app.
+- `./app/containers/CustomDrawer.js` - Drawer component used in the app.
 - `./app/helpers/` - Helper functions related to the project such as API request interceptors and common utility funtions
 - `./app/images/` - Static image files related to the project (i.e. App logo).
 - `./app/reducers/` - Redux reducers that handle state changes
-- `./app/RootNavigator.js` - Navigation routes used in the app.
+- `./app/containers/RootNavigator.js` - Navigation routes used in the app.
 - `./app/sagas/` - Redux sagas that perform async actions in the app (i.e. Setting the auth token to the API).
 - `./app/services/` - API calls that return Promises (i.e. signIn).
 - `./app/store/` - Redux store configurations.
 - `./app/styles/` - Common styles used in the app (i.e. Status bar color).
 - `./__tests__/` - Unit testing files.
 
-## Sample Development Workflow
+## Example Development Workflow
 Let's see how we can use the above mentioned directory structure, in order to develop the Sign-In workflow.
-1. Implement the draft Sign-In container and connect to the Redux store.
+1. Implement the draft [Sign-In container](https://github.com/scorelab/Bassa-mobile/blob/master/app/containers/SignIn/index.js) and connect to the Redux store.
 ```
 ...
 class SignIn {
@@ -51,7 +51,7 @@ class SignIn {
 export default connect(mapStateToProps, mapDispatchToProps)(SignIn);
 ...
 ```
-2. Define the navigation routes.
+2. Define the [navigation routes](https://github.com/scorelab/Bassa-mobile/blob/master/app/containers/RootNavigator.js).
 ```
 ...
 const AppNavigator = createStackNavigator({
@@ -61,7 +61,7 @@ const AppNavigator = createStackNavigator({
 });
 ...
 ```
-3. Define the constants required for action types.
+3. Define the [constants](https://github.com/scorelab/Bassa-mobile/blob/master/app/actions/types.js) required for action types.
 ```
 export const userActions = {
   USER_SIGN_IN: 'USER_SIGN_IN',,
@@ -69,7 +69,7 @@ export const userActions = {
   AUTHENTICATE_USER_FAIL: 'AUTHENTICATE_USER_FAIL',
 };
 ```
-4. Define the Redux actions.
+4. Define the Redux [actions](https://github.com/scorelab/Bassa-mobile/blob/master/app/actions/userActions.js).
 ```
 export const signIn = (username, password) => ({
   type: userActions.USER_SIGN_IN,
@@ -77,7 +77,7 @@ export const signIn = (username, password) => ({
 });
 
 ```
-5. Define the Redux reducer.
+5. Define the Redux [reducer](https://github.com/scorelab/Bassa-mobile/blob/master/app/reducers/userReducer.js).
 ```
 ...
 const initialState = {
@@ -108,7 +108,7 @@ function userReducer(state = initialState, action) {
 export default userReducer;
 ```
 
-6. Define the required API calls as a service.
+6. Define the required API calls as a [service](https://github.com/scorelab/Bassa-mobile/blob/master/app/services/userService.js).
 ```
 import APIBuilder from '../helpers/APIBuilder';
 import { prepareRequestBody } from '../helpers/utils';
@@ -116,7 +116,7 @@ import { prepareRequestBody } from '../helpers/utils';
 const signIn = credentials => APIBuilder.API.post('/api/login', prepareRequestBody(credentials));
 ```
 
-7. Define a Redux Saga to handle async operations involved in the Sign-In workflow.
+7. Define a Redux [Saga](https://github.com/scorelab/Bassa-mobile/blob/master/app/sagas/userSaga.js) to handle async operations involved in the Sign-In workflow.
 ```
 ...
 function* signInUser({ payload }) {
@@ -142,7 +142,7 @@ export default function* userSaga() {
 }
 ```
 8. Complete the implementation of the SignIn container (component) with the help of the above defined artifacts.
-9. Write tests to validate the new code (i.e Snapshot testing, Unit testing).
+9. Write [tests](https://github.com/scorelab/Bassa-mobile/tree/master/__tests__) to validate the new code (i.e Snapshot testing, Unit testing).
 ```
 ...
 describe('User Reducer', () => {
