@@ -6,7 +6,7 @@ Go through the following steps to configure it.
 - Navigate to the `./app/constants folder` from the `root` folder and open the [API.js](https://github.com/scorelab/Bassa-mobile/blob/master/app/constants/API.js) file.
 - Replace the values of the following properties according to the configurations of your Bassa-backend.
 
-```
+```javascript
 const APIConstants = {`
   `HOST_URL: 'http://10.0.3.2',`
   `HOST_PORT: 5000,`
@@ -43,7 +43,7 @@ const APIConstants = {`
 ## Example Development Workflow
 Let's see how we can use the above mentioned directory structure, in order to develop the Sign-In workflow.
 1. Implement the draft [Sign-In container](https://github.com/scorelab/Bassa-mobile/blob/master/app/containers/SignIn/index.js) and connect to the Redux store.
-```
+```javascript
 ...
 class SignIn {
 ...
@@ -52,7 +52,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(SignIn);
 ...
 ```
 2. Define the [navigation routes](https://github.com/scorelab/Bassa-mobile/blob/master/app/containers/RootNavigator.js).
-```
+```javascript
 ...
 const AppNavigator = createStackNavigator({
 ...
@@ -62,15 +62,15 @@ const AppNavigator = createStackNavigator({
 ...
 ```
 3. Define the [constants](https://github.com/scorelab/Bassa-mobile/blob/master/app/actions/types.js) required for action types.
-```
+```javascript
 export const userActions = {
-  USER_SIGN_IN: 'USER_SIGN_IN',,
+  USER_SIGN_IN: 'USER_SIGN_IN',
   AUTHENTICATE_USER_SUCCESS: 'AUTHENTICATE_USER_SUCCESS',
   AUTHENTICATE_USER_FAIL: 'AUTHENTICATE_USER_FAIL',
 };
 ```
 4. Define the Redux [actions](https://github.com/scorelab/Bassa-mobile/blob/master/app/actions/userActions.js).
-```
+```javascript
 export const signIn = (username, password) => ({
   type: userActions.USER_SIGN_IN,
   payload: { user_name: username, password },
@@ -78,7 +78,7 @@ export const signIn = (username, password) => ({
 
 ```
 5. Define the Redux [reducer](https://github.com/scorelab/Bassa-mobile/blob/master/app/reducers/userReducer.js).
-```
+```javascript
 ...
 const initialState = {
   currentUser: {
@@ -109,7 +109,7 @@ export default userReducer;
 ```
 
 6. Define the required API calls as a [service](https://github.com/scorelab/Bassa-mobile/blob/master/app/services/userService.js).
-```
+```javascript
 import APIBuilder from '../helpers/APIBuilder';
 import { prepareRequestBody } from '../helpers/utils';
 
@@ -117,7 +117,7 @@ const signIn = credentials => APIBuilder.API.post('/api/login', prepareRequestBo
 ```
 
 7. Define a Redux [Saga](https://github.com/scorelab/Bassa-mobile/blob/master/app/sagas/userSaga.js) to handle async operations involved in the Sign-In workflow.
-```
+```javascript
 ...
 function* signInUser({ payload }) {
   try {
@@ -143,7 +143,7 @@ export default function* userSaga() {
 ```
 8. Complete the implementation of the SignIn container (component) with the help of the above defined artifacts.
 9. Write [tests](https://github.com/scorelab/Bassa-mobile/tree/master/__tests__) to validate the new code (i.e Snapshot testing, Unit testing).
-```
+```javascript
 ...
 describe('User Reducer', () => {
     it('should return the initial state', () => {
